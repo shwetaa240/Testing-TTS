@@ -1,0 +1,156 @@
+:root {
+  --bg: #f2eadf;
+  --panel: rgba(255, 252, 247, 0.9);
+  --ink: #18333b;
+  --accent: #d46d3e;
+  --accent-dark: #8f3f1c;
+  --line: rgba(24, 51, 59, 0.12);
+  --shadow: 0 24px 60px rgba(70, 47, 24, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(212, 109, 62, 0.25), transparent 30%),
+    radial-gradient(circle at right, rgba(24, 51, 59, 0.15), transparent 25%),
+    linear-gradient(160deg, #f7f1e7, var(--bg));
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.hero {
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 3.7rem);
+  line-height: 0.96;
+}
+
+.eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--accent-dark);
+}
+
+.lede {
+  max-width: 720px;
+  font-size: 1.05rem;
+}
+
+.form-panel,
+.output-panel {
+  padding: 22px;
+}
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.field span,
+.output-block h2 {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+select,
+textarea,
+button,
+audio,
+video {
+  width: 100%;
+}
+
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--accent), #e89c58);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.status {
+  min-height: 24px;
+  margin: 14px 2px 0;
+  color: var(--accent-dark);
+}
+
+.output-block + .output-block {
+  margin-top: 22px;
+}
+
+audio,
+video {
+  border-radius: 16px;
+  background: #000;
+}
+
+.meta {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(24, 51, 59, 0.04);
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

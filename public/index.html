@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Multilingual TTS Avatar Demo</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel hero">
+        <p class="eyebrow">Local Models Only</p>
+        <h1>Multilingual Text-to-Speech Avatar</h1>
+        <p class="lede">Text input to audio to avatar video, using your downloaded Indian-language checkpoints and a local lip-sync adapter.</p>
+      </section>
+
+      <section class="grid">
+        <form id="generator-form" class="panel form-panel">
+          <label class="field">
+            <span>Language</span>
+            <select id="language" name="language"></select>
+          </label>
+
+          <label class="field">
+            <span>Text</span>
+            <textarea id="text" name="text" rows="7" placeholder="ਸਤ ਸ੍ਰੀ ਅਕਾਲ"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Avatar Engine</span>
+            <select id="avatarEngine" name="avatarEngine">
+              <option value="musetalk">MuseTalk</option>
+              <option value="wav2lip">Wav2Lip</option>
+              <option value="static">Static Fallback</option>
+            </select>
+          </label>
+
+          <button id="generate-btn" type="submit">Generate Avatar</button>
+          <p id="status" class="status">Loading available language models...</p>
+        </form>
+
+        <section class="panel output-panel">
+          <div class="output-block">
+            <h2>Avatar Video</h2>
+            <video id="video" controls playsinline></video>
+          </div>
+          <pre id="meta" class="meta"></pre>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>

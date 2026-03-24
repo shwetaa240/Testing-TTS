@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Local model assets and extracted runtimes
+models/
+runtime/
+temp_inspect/
+
+# Generated outputs
+public/generated/
+
+# Logs
+*.log
+server.out.log
+server.err.log
+
+# Python caches / env files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
